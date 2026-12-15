@@ -5,22 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hornbill Vantage — Emerging Trends, Risks and Opportunities</title>
   <meta name="description" content="Hornbill Vantage publishes analysis on emerging trends, non-financial risk, and scenario analysis for decision-makers.">
+  <link rel="canonical" href="https://hornbill-vantage.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hornbill Vantage">
+  <meta property="og:title" content="Hornbill Vantage — Emerging Trends, Risks and Opportunities">
+  <meta property="og:description" content="Emerging trends, risks and opportunities, seen early enough to act on them.">
+  <meta property="og:url" content="https://hornbill-vantage.com/">
+  <meta property="og:image" content="https://hornbill-vantage.com/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --night-blue: #0E1B2E;
+      --night-surface: #13233B;
       --warm-paper: #F5F2EA;
-      --paper-surface: #EFECE2;
+      --paper-surface: #ECE7DA;
       --orange: #E06C21;
       --orange-paper: #B4561A;
       --slate: #5B6675;
       --slate-light: #B4BECB;
       --accent-blue: #1B355A;
-      --border-paper: #DCD6C8;
+      --border-paper: #D5CEC0;
       --border-dark: #233652;
-      --white: #FFFFFF;
 
       --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -58,11 +66,15 @@
       text-decoration: none;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     .container {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 32px;
     }
 
     .mono-label {
@@ -73,6 +85,7 @@
       text-transform: uppercase;
     }
 
+    /* Header */
     .site-header {
       background-color: var(--night-blue);
       color: var(--warm-paper);
@@ -86,8 +99,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 72px;
-      gap: 16px;
+      min-height: 76px;
+      gap: 20px;
       flex-wrap: wrap;
       padding: 12px 0;
     }
@@ -95,7 +108,7 @@
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       min-height: 44px;
     }
 
@@ -110,15 +123,15 @@
     .brand-name {
       font-family: var(--font-heading);
       font-weight: 700;
-      font-size: 1.125rem;
-      letter-spacing: -0.01em;
+      font-size: 1.15rem;
+      letter-spacing: -0.015em;
       color: var(--warm-paper);
     }
 
     .site-nav {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -126,10 +139,10 @@
       font-family: var(--font-mono);
       font-weight: 500;
       font-size: 0.75rem;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--slate-light);
-      padding: 10px 12px;
+      padding: 10px 14px;
       min-height: 44px;
       display: inline-flex;
       align-items: center;
@@ -142,11 +155,75 @@
       outline: none;
     }
 
+    /* Hero: Asymmetric Split */
     .hero {
       background-color: var(--night-blue);
       color: var(--warm-paper);
-      padding: 48px 0 72px;
+      padding: 56px 0 72px;
       border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.3fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-eyebrow {
+      color: var(--orange);
+      margin-bottom: 16px;
+      display: inline-block;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: clamp(2.5rem, 4.4vw, 3.85rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--warm-paper);
+      margin-bottom: 24px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+      font-weight: 400;
+      color: var(--slate-light);
+      line-height: 1.5;
+      margin-bottom: 32px;
+      max-width: 46ch;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 12px 22px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--night-blue);
+      background-color: var(--orange);
+      border: 1px solid var(--orange);
+      transition: background-color 0.15s ease;
+    }
+
+    .hero-cta:hover,
+    .hero-cta:focus-visible {
+      background-color: #EB7B32;
+      outline: 2px solid var(--warm-paper);
+      outline-offset: 2px;
     }
 
     .hero-media {
@@ -154,7 +231,6 @@
       aspect-ratio: 16 / 9;
       background-color: var(--accent-blue);
       border: 1px solid var(--border-dark);
-      margin-bottom: 40px;
       overflow: hidden;
     }
 
@@ -164,130 +240,150 @@
       object-fit: cover;
     }
 
-    .hero-eyebrow {
-      color: var(--orange);
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .hero h1 {
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: clamp(2.25rem, 5vw, 3.5rem);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      color: var(--warm-paper);
-      margin-bottom: 20px;
-    }
-
-    .hero-tagline {
-      font-size: clamp(1.125rem, 2.2vw, 1.375rem);
-      font-weight: 400;
-      color: var(--slate-light);
-      max-width: 680px;
-      line-height: 1.5;
-    }
-
+    /* Editorial Section Architecture */
     .section-paper {
       background-color: var(--warm-paper);
       color: var(--night-blue);
-      padding: 64px 0;
+      padding: 80px 0;
       border-bottom: 1px solid var(--border-paper);
     }
 
-    .section-header {
-      margin-bottom: 32px;
+    .editorial-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .section-rail {
+      position: sticky;
+      top: 104px;
     }
 
     .section-label {
       color: var(--orange-paper);
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .section-title {
       font-family: var(--font-heading);
       font-weight: 700;
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      line-height: 1.2;
-      letter-spacing: -0.015em;
+      font-size: clamp(1.65rem, 2.5vw, 2.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
       color: var(--night-blue);
     }
 
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 48px;
+    .rail-note {
+      margin-top: 14px;
+      font-size: 0.875rem;
+      color: var(--slate);
+      line-height: 1.5;
     }
 
-    .about-block p {
+    /* About Bilingual Spread */
+    .about-spread {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-en p {
       font-size: 1.0625rem;
-      max-width: 72ch;
       margin-bottom: 20px;
       color: var(--night-blue);
-    }
-
-    .about-block p:last-child {
-      margin-bottom: 0;
     }
 
     .about-author {
       font-weight: 500;
       color: var(--night-blue);
+      margin-top: 24px;
+      margin-bottom: 12px;
     }
 
     .about-disclaimer {
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
       color: var(--slate);
-      padding-top: 8px;
+      padding-top: 14px;
       border-top: 1px solid var(--border-paper);
     }
 
     .about-de {
-      padding-top: 40px;
-      border-top: 1px solid var(--border-paper);
-    }
-
-    .topics-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .topic-card {
       background-color: var(--paper-surface);
       border: 1px solid var(--border-paper);
       padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    }
+
+    .about-de-header {
+      margin-bottom: 14px;
+    }
+
+    .about-de h3 {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--night-blue);
+      margin-top: 4px;
+    }
+
+    .about-de p {
+      font-size: 0.96875rem;
+      color: var(--night-blue);
+      margin-bottom: 18px;
+    }
+
+    .about-de .about-disclaimer {
+      margin-bottom: 0;
+    }
+
+    /* Topics: Editorial Dossier Table (No Cards) */
+    .topics-dossier {
+      border-top: 1px solid var(--night-blue);
+    }
+
+    .topic-row {
+      display: grid;
+      grid-template-columns: 64px minmax(220px, 1.1fr) minmax(0, 1.2fr);
+      gap: 24px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--border-paper);
+      align-items: baseline;
+      transition: background-color 0.15s ease;
+    }
+
+    .topic-row:hover {
+      background-color: var(--paper-surface);
     }
 
     .topic-number {
       color: var(--orange-paper);
+      padding-left: 8px;
     }
 
-    .topic-card h3 {
+    .topic-row h3 {
       font-family: var(--font-heading);
       font-weight: 600;
       font-size: 1.25rem;
-      line-height: 1.3;
+      line-height: 1.25;
       color: var(--night-blue);
     }
 
-    .topic-card p {
-      font-size: 0.9375rem;
+    .topic-row p {
+      font-size: 0.96875rem;
       color: var(--slate);
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
+    /* Formats */
     .formats-list {
-      border-top: 1px solid var(--border-paper);
+      border-top: 1px solid var(--night-blue);
     }
 
     .format-row {
       display: grid;
-      grid-template-columns: 240px 180px 1fr;
+      grid-template-columns: 240px 180px minmax(0, 1fr);
       gap: 24px;
       padding: 24px 0;
       border-bottom: 1px solid var(--border-paper);
@@ -297,7 +393,7 @@
     .format-name {
       font-family: var(--font-heading);
       font-weight: 600;
-      font-size: 1.125rem;
+      font-size: 1.15rem;
       color: var(--night-blue);
     }
 
@@ -306,10 +402,11 @@
     }
 
     .format-desc {
-      font-size: 0.9375rem;
+      font-size: 0.96875rem;
       color: var(--slate);
     }
 
+    /* Specialties */
     .specialties-list {
       list-style: none;
       display: flex;
@@ -329,15 +426,19 @@
       padding: 10px 14px;
     }
 
+    /* Newsletter */
     .newsletter-section {
       background-color: var(--night-blue);
       color: var(--warm-paper);
-      padding: 72px 0;
+      padding: 80px 0;
       border-bottom: 1px solid var(--border-dark);
     }
 
-    .newsletter-inner {
-      max-width: 620px;
+    .newsletter-grid {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
     }
 
     .newsletter-section .section-label {
@@ -346,23 +447,13 @@
 
     .newsletter-section .section-title {
       color: var(--warm-paper);
-      margin-bottom: 12px;
     }
 
-    .newsletter-lead {
-      color: var(--slate-light);
-      font-size: 1rem;
-      margin-bottom: 28px;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    .launch-note {
-      font-size: 1rem;
-      color: var(--warm-paper);
-      margin-bottom: 8px;
+    .newsletter-panel {
+      background-color: var(--night-surface);
+      border: 1px solid var(--border-dark);
+      padding: 36px;
+      max-width: 760px;
     }
 
     .launch-badge {
@@ -370,13 +461,32 @@
       color: var(--night-blue);
       background-color: var(--orange);
       padding: 6px 10px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .newsletter-lead {
+      color: var(--warm-paper);
+      font-size: 1.0625rem;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .launch-note {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--slate-light);
+      padding-top: 16px;
+      border-top: 1px solid var(--border-dark);
     }
 
     .newsletter-form {
       display: flex;
       flex-direction: column;
       gap: 16px;
+      margin-top: 24px;
     }
 
     .form-row {
@@ -482,6 +592,7 @@
       margin-top: 4px;
     }
 
+    /* Footer */
     .site-footer {
       background-color: var(--night-blue);
       color: var(--slate-light);
@@ -555,14 +666,54 @@
       color: var(--slate-light);
     }
 
-    @media (max-width: 768px) {
-      .topics-grid {
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid {
         grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero-media {
+        order: -1;
+      }
+
+      .editorial-layout,
+      .newsletter-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .section-rail {
+        position: static;
+      }
+
+      .about-spread {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .topic-row {
+        grid-template-columns: 44px 1fr;
+        gap: 8px 16px;
+      }
+
+      .topic-row p {
+        grid-column: 2;
       }
 
       .format-row {
         grid-template-columns: 1fr;
         gap: 6px;
+      }
+
+      .newsletter-panel {
+        padding: 24px;
       }
     }
 
@@ -584,7 +735,17 @@
 
       .section-paper,
       .newsletter-section {
-        padding: 48px 0;
+        padding: 56px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
       }
     }
   </style>
@@ -608,63 +769,73 @@
   </header>
 
   <main id="top">
+    <!-- Hero -->
     <section class="hero" aria-labelledby="hero-heading">
-      <div class="container">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="mono-label hero-eyebrow">Publication &middot; Scenario Analysis &middot; Non-Financial Risk</span>
+          <h1 id="hero-heading">Hornbill Vantage</h1>
+          <p class="hero-tagline">Emerging trends, risks and opportunities, seen early enough to act on them.</p>
+          <a href="https://www.linkedin.com/company/hornbill-vantage/" target="_blank" rel="noopener" class="hero-cta">Follow on LinkedIn</a>
+        </div>
         <div class="hero-media">
           <img src="hero.jpg" alt="Hornbill overlooking financial hubs at dawn" width="1600" height="900">
         </div>
-        <span class="mono-label hero-eyebrow">Publication &middot; Scenario Analysis &middot; Non-Financial Risk</span>
-        <h1 id="hero-heading">Hornbill Vantage</h1>
-        <p class="hero-tagline">Emerging trends, risks and opportunities, seen early enough to act on them.</p>
       </div>
     </section>
 
+    <!-- About (EN + DE Spread) -->
     <section id="about" class="section-paper" aria-labelledby="about-heading">
-      <div class="container about-grid">
-        <div class="about-block">
-          <div class="section-header">
-            <span class="mono-label section-label">01 / Publication</span>
-            <h2 id="about-heading" class="section-title">About</h2>
-          </div>
-          <p>Hornbill Vantage publishes analysis on emerging trends for people who have to decide before the picture is complete. Most shifts cut both ways: an opportunity for those who move early, a risk for those who notice late. The focus is on developments that have not reached the strategy paper or the loss database yet: AI moving into core processes, digital assets entering regulated balance sheets, concentrations in third-party chains, geopolitical shifts that land in operations months later. Each piece looks at the mechanics: what is changing and what would trigger it, who owns the opportunity and the risk today, and where the signal gets stuck on its way to a decision.</p>
-          <p class="about-author">Written by Thomas Blank, CFA, a practitioner in non-financial risk and scenario analysis.</p>
-          <p class="about-disclaimer">Views are personal and do not represent any employer.</p>
+      <div class="container editorial-layout">
+        <div class="section-rail">
+          <span class="mono-label section-label">01 / Publication</span>
+          <h2 id="about-heading" class="section-title">About</h2>
+          <p class="rail-note">Independent analysis before the strategy paper or loss database catches up.</p>
         </div>
-
-        <div class="about-block about-de" lang="de" aria-labelledby="about-de-heading">
-          <div class="section-header">
-            <span class="mono-label section-label">Deutsch</span>
-            <h2 id="about-de-heading" class="section-title">Über uns</h2>
+        <div class="about-spread">
+          <div class="about-en">
+            <p>Hornbill Vantage publishes analysis on emerging trends for people who have to decide before the picture is complete. Most shifts cut both ways: an opportunity for those who move early, a risk for those who notice late. The focus is on developments that have not reached the strategy paper or the loss database yet: AI moving into core processes, digital assets entering regulated balance sheets, concentrations in third-party chains, geopolitical shifts that land in operations months later. Each piece looks at the mechanics: what is changing and what would trigger it, who owns the opportunity and the risk today, and where the signal gets stuck on its way to a decision.</p>
+            <p class="about-author">Written by Thomas Blank, CFA, a practitioner in non-financial risk and scenario analysis.</p>
+            <p class="about-disclaimer">Views are personal and do not represent any employer.</p>
           </div>
-          <p>Hornbill Vantage veröffentlicht Analysen zu Emerging Trends für Menschen, die entscheiden müssen, bevor das Bild vollständig ist. Die meisten Verschiebungen wirken in beide Richtungen: Chance für alle, die früh handeln, Risiko für alle, die spät hinschauen.</p>
-          <p class="about-disclaimer">Persönliche Sicht, nicht die eines Arbeitgebers.</p>
+
+          <aside class="about-de" lang="de" aria-labelledby="about-de-heading">
+            <div class="about-de-header">
+              <span class="mono-label section-label">Deutsch</span>
+              <h3 id="about-de-heading">Über uns</h3>
+            </div>
+            <p>Hornbill Vantage veröffentlicht Analysen zu Emerging Trends für Menschen, die entscheiden müssen, bevor das Bild vollständig ist. Die meisten Verschiebungen wirken in beide Richtungen: Chance für alle, die früh handeln, Risiko für alle, die spät hinschauen.</p>
+            <p class="about-disclaimer">Persönliche Sicht, nicht die eines Arbeitgebers.</p>
+          </aside>
         </div>
       </div>
     </section>
 
+    <!-- Topics (Editorial Index Rows) -->
     <section id="topics" class="section-paper" aria-labelledby="topics-heading">
-      <div class="container">
-        <div class="section-header">
+      <div class="container editorial-layout">
+        <div class="section-rail">
           <span class="mono-label section-label">02 / Coverage</span>
           <h2 id="topics-heading" class="section-title">Topics</h2>
+          <p class="rail-note">Four recurring fault lines across technology, balance sheets, and operations.</p>
         </div>
-        <div class="topics-grid">
-          <article class="topic-card" lang="de">
+        <div class="topics-dossier">
+          <article class="topic-row" lang="de">
             <span class="mono-label topic-number">01</span>
             <h3>KI in Kernprozessen</h3>
             <p lang="en">Model risk, agents, accountability.</p>
           </article>
-          <article class="topic-card" lang="de">
+          <article class="topic-row" lang="de">
             <span class="mono-label topic-number">02</span>
             <h3>Digitale Assets und Tokenisierung</h3>
             <p lang="en">Custody, smart-contract risk, stablecoins in regulated balance sheets.</p>
           </article>
-          <article class="topic-card" lang="de">
+          <article class="topic-row" lang="de">
             <span class="mono-label topic-number">03</span>
             <h3>Resilienz und Dienstleisterketten</h3>
             <p lang="en">Concentration, exit plans, DORA in practice.</p>
           </article>
-          <article class="topic-card" lang="de">
+          <article class="topic-row" lang="de">
             <span class="mono-label topic-number">04</span>
             <h3>Makro trifft Betrieb</h3>
             <p lang="en">Geopolitical and regulatory shifts, played through as scenarios.</p>
@@ -673,9 +844,10 @@
       </div>
     </section>
 
+    <!-- Formats -->
     <section id="formats" class="section-paper" aria-labelledby="formats-heading">
-      <div class="container">
-        <div class="section-header">
+      <div class="container editorial-layout">
+        <div class="section-rail">
           <span class="mono-label section-label">03 / Cadence</span>
           <h2 id="formats-heading" class="section-title">Formats</h2>
         </div>
@@ -699,9 +871,10 @@
       </div>
     </section>
 
+    <!-- Specialties -->
     <section class="section-paper" aria-labelledby="specialties-heading">
-      <div class="container">
-        <div class="section-header">
+      <div class="container editorial-layout">
+        <div class="section-rail">
           <span class="mono-label section-label">04 / Domain</span>
           <h2 id="specialties-heading" class="section-title">Specialties</h2>
         </div>
@@ -720,14 +893,17 @@
       </div>
     </section>
 
+    <!-- Newsletter -->
     <section id="newsletter" class="newsletter-section" aria-labelledby="newsletter-heading">
-      <div class="container">
-        <div class="newsletter-inner">
+      <div class="container newsletter-grid">
+        <div>
           <span class="mono-label section-label">05 / Subscribe</span>
           <h2 id="newsletter-heading" class="section-title">Vantage Signal</h2>
+        </div>
+        <div class="newsletter-panel">
           <span class="mono-label launch-badge">Launch planned: Q1 2027</span>
           <p class="newsletter-lead">One in-depth analysis on emerging trends, non-financial risk, and scenario mechanics on the first Wednesday of every month. The first issue is planned for Q1 2027.</p>
-          <p class="launch-note">Sign-ups open with the launch in Q1 2027.</p>
+          <p class="launch-note">Sign-ups open with the launch in Q1 2027 &middot; Double opt-in &middot; Unsubscribe anytime.</p>
           <form class="newsletter-form" hidden action="https://flow.cleverreach.com/fl/1785f0a9-6186-42cb-91ed-de0b4a93e91c/confirm" method="post" target="_blank">
             <input type="text" tabindex="-1" autocomplete="off" name="email_confirm" style="display:none !important;" aria-hidden="true">
             <div class="form-row">
