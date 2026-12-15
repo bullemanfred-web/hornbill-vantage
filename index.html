@@ -355,6 +355,24 @@
       margin-bottom: 28px;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
+    .launch-note {
+      font-size: 1rem;
+      color: var(--warm-paper);
+      margin-bottom: 8px;
+    }
+
+    .launch-badge {
+      display: inline-block;
+      color: var(--night-blue);
+      background-color: var(--orange);
+      padding: 6px 10px;
+      margin-bottom: 16px;
+    }
+
     .newsletter-form {
       display: flex;
       flex-direction: column;
@@ -706,8 +724,10 @@
         <div class="newsletter-inner">
           <span class="mono-label section-label">05 / Subscribe</span>
           <h2 id="newsletter-heading" class="section-title">Vantage Signal</h2>
-          <p class="newsletter-lead">One in-depth analysis on emerging trends, non-financial risk, and scenario mechanics on the first Wednesday of every month.</p>
-          <form class="newsletter-form" action="https://flow.cleverreach.com/fl/1785f0a9-6186-42cb-91ed-de0b4a93e91c/confirm" method="post" target="_blank">
+          <span class="mono-label launch-badge">Launch planned: Q1 2027</span>
+          <p class="newsletter-lead">One in-depth analysis on emerging trends, non-financial risk, and scenario mechanics on the first Wednesday of every month. The first issue is planned for Q1 2027.</p>
+          <p class="launch-note">Sign-ups open with the launch in Q1 2027.</p>
+          <form class="newsletter-form" hidden action="https://flow.cleverreach.com/fl/1785f0a9-6186-42cb-91ed-de0b4a93e91c/confirm" method="post" target="_blank">
             <input type="text" tabindex="-1" autocomplete="off" name="email_confirm" style="display:none !important;" aria-hidden="true">
             <div class="form-row">
               <label for="newsletter-email" class="sr-only">E-Mail-Adresse</label>
